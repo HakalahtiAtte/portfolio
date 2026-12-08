@@ -7,6 +7,13 @@ import styles from './Projects.module.css'
 
 const p = (obj, key, lang) => (lang === 'fi' && obj[`${key}_fi`]) ? obj[`${key}_fi`] : obj[key]
 
+const electricityDemo = {
+  ...projects.find(project => project.id === 'spot-price'),
+  preview: '/spot-price-preview.webp',
+  subtitle: 'Compare Finnish spot electricity prices with your fixed rate and find the cheapest time to run the sauna.',
+  subtitle_fi: 'Vertaa pörssisähkön hintaa omaan sopimushintaasi ja löydä edullisin aika lämmittää sauna.',
+}
+
 function Chevron({ open }) {
   return (
     <svg
@@ -43,9 +50,14 @@ function ProjectCard({ project, index, t, lang }) {
   return (
     <article
       ref={cardRef}
-      className={`${styles.card} ${project.isGame ? styles.gameCard : ''}`}
+      className={`${styles.card} ${project.preview ? styles.spotlight : ''} ${project.isGame ? styles.gameCard : ''}`}
       aria-labelledby={`proj-${project.id}`}
     >
+      {project.preview && (
+        <div className={styles.preview}>
+          <img src={project.preview} alt="" width="1265" height="712" loading="lazy" />
+        </div>
+      )}
       <div className={styles.cardInner}>
         <button
           type="button"
@@ -106,7 +118,7 @@ function ProjectCard({ project, index, t, lang }) {
             )}
             {project.link ? (
               <a href={project.link} target="_blank" rel="noopener noreferrer" className={styles.cardLink}>
-                {t.viewLive}
+                {project.preview ? (lang === 'fi' ? 'Kokeile demoa' : 'Try the demo') : t.viewLive}
               </a>
             ) : project.codeLink ? (
               <a href={project.codeLink} className={styles.cardLink}>
@@ -123,8 +135,9 @@ function ProjectCard({ project, index, t, lang }) {
 export default function Projects() {
   const { lang } = useLang()
   const t = ui[lang].projects
-  const featured = projects.filter(proj => proj.featured)
-  const more = projects.filter(proj => !proj.featured)
+  const remaining = projects.filter(proj => proj.id !== electricityDemo.id)
+  const featured = [electricityDemo, ...remaining.filter(proj => proj.featured)]
+  const more = remaining.filter(proj => !proj.featured)
 
   return (
     <section id="projects" className={styles.projects} aria-labelledby="projects-heading">

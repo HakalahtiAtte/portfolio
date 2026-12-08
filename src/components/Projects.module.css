@@ -249,3 +249,37 @@
   .projects { padding: 5rem 1.5rem; }
   .grid { grid-template-columns: 1fr; }
   }
+
+.spotlight {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+}
+
+.preview {
+  background: #102731;
+  padding: clamp(1rem, 3vw, 3rem);
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 30%);
+}
+
+.spotlight .cardInner { transform: none; }
+.spotlight .cardSubtitle { font-size: 1rem; line-height: 1.5; letter-spacing: normal; }
+.spotlight .cardLink {
+  padding: .8rem 1rem;
+  color: var(--bg);
+  background: var(--text);
+}
+.spotlight .cardLink:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+@media (max-width: 899px) {
+  .spotlight { grid-template-columns: minmax(0, 1fr); }
+  .spotlight .cardInner { padding: 1.5rem; }
+}
