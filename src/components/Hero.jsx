@@ -196,7 +196,7 @@ function ScrollIndicator() {
 
   if (!visible) return null
   return (
-    <a href="#about" className={styles.scrollIndicator} aria-label="Scroll down">
+    <a href="#projects" className={styles.scrollIndicator} aria-label="Scroll down">
       <span className={styles.scrollChevron} aria-hidden="true" />
     </a>
   )

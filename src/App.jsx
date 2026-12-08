@@ -18,11 +18,11 @@ export default function App() {
 
       <main id="main-content">
         <Hero />
-        <About />
-        <Experience />
         <Projects />
+        <Experience />
+        <About />
         <Skills />
-<Contact />
+        <Contact />
       </main>
 
       <Footer />

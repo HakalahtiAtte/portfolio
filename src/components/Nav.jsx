@@ -31,9 +31,9 @@ function MoonIcon() {
 
 const NAV_HREFS = [
   { key: 'home',       href: '#hero'       },
-  { key: 'about',      href: '#about'      },
-  { key: 'experience', href: '#experience' },
   { key: 'projects',   href: '#projects'   },
+  { key: 'experience', href: '#experience' },
+  { key: 'about',      href: '#about'      },
   { key: 'skills',     href: '#skills'     },
   { key: 'contact',    href: '#contact'    },
 ]
@@ -61,7 +61,7 @@ export default function Nav() {
   }, [menuOpen])
 
   useEffect(() => {
-    const ids = ['hero', 'about', 'experience', 'projects', 'skills', 'contact']
+    const ids = ['hero', 'projects', 'experience', 'about', 'skills', 'contact']
     const onScroll = () => {
       setScrolled(window.scrollY > 20)
       const nearBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 40

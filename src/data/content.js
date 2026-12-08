@@ -10,6 +10,8 @@ export const meta = {
   domain: 'hakalahti.dev',
   github: 'https://github.com/HakalahtiAtte',
   linkedin: 'https://www.linkedin.com/in/attehakalahti/',
+  // Set to 'https://play.hakalahti.dev/' when the game portfolio launches (Part 3).
+  playUrl: null,
   available: true,
 }
 
@@ -559,7 +561,7 @@ export const ui = {
       openToRemote: 'Open to remote',
     },
     about: {
-      sectionLabel:   '// 02 — About',
+      sectionLabel:   '// 04 — About',
       heading:        'Introduction',
       bio1: 'Frontend developer based in Oulu, Finland. Graduated in 2025 with a BBA in Business Information Systems from OAMK — thesis on 3D game development in Unity.',
       bio2: 'I consistently hit 99–100/100 on Lighthouse across performance, accessibility, best practices, and SEO — that\'s the standard I hold myself to on every project, not something I bolt on at the end.',
@@ -578,7 +580,7 @@ export const ui = {
       heading:      'Professional experience',
     },
     projects: {
-      sectionLabel:  '// 04 — Work',
+      sectionLabel:  '// 02 — Work',
       heading:       'Selected projects',
       moreProjects:  'More projects',
       viewLive:      'View live site ↗',
@@ -586,6 +588,7 @@ export const ui = {
       expand:        'Details',
       collapse:      'Close',
       repo:          'GitHub ↗',
+      gamesLink:     'Looking for my game dev work? Play my portfolio →',
     },
     skills: {
       sectionLabel: '// 05 — Skills',
@@ -633,7 +636,7 @@ export const ui = {
       openToRemote: 'Avoin etätöille',
     },
     about: {
-      sectionLabel:   '// 02 — Tietoa',
+      sectionLabel:   '// 04 — Tietoa',
       heading:        'Johdanto',
       bio1: 'Frontend-kehittäjä Oulusta. Valmistuin 2025 tradenomiksi (tietojenkäsittely, OAMK) — opinnäytetyö 3D-pelikehityksestä Unityllä.',
       bio2: 'Saavutan johdonmukaisesti 99–100/100 Lighthouse-pistettä suorituskyvyssä, saavutettavuudessa, parhaissa käytännöissä ja SEO:ssa — se on standardi, johon pidän itseni jokaisessa projektissa, ei viime hetken lisäys.',
@@ -652,7 +655,7 @@ export const ui = {
       heading:      'Työkokemus',
     },
     projects: {
-      sectionLabel:  '// 04 — Työ',
+      sectionLabel:  '// 02 — Työ',
       heading:       'Valitut projektit',
       moreProjects:  'Lisää projekteja',
       viewLive:      'Näytä live-sivu ↗',
@@ -660,6 +663,7 @@ export const ui = {
       expand:        'Tiedot',
       collapse:      'Sulje',
       repo:          'GitHub ↗',
+      gamesLink:     'Etsitkö pelikehitystöitäni? Pelaa portfoliotani →',
     },
     skills: {
       sectionLabel: '// 05 — Taidot',

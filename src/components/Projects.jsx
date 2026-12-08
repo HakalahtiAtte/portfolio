@@ -1,6 +1,6 @@
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useEffect, useRef, useState } from 'react'
-import { projects, ui } from '../data/content'
+import { meta, projects, ui } from '../data/content'
 import { useLang } from '../context/AppContext'
 import LighthouseBadge from './LighthouseBadge'
 import styles from './Projects.module.css'
@@ -156,6 +156,12 @@ export default function Projects() {
             ))}
           </div>
         </>
+      )}
+
+      {meta.playUrl && (
+        <p className={styles.gamesLink}>
+          <a href={meta.playUrl}>{t.gamesLink}</a>
+        </p>
       )}
     </section>
   )
