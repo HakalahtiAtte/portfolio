@@ -9,7 +9,11 @@
 
 .parallaxBg {
   position: absolute;
-  inset: -20%;
+  /* Top in vh, not %: % follows the hero's height, which changes when web fonts load and caused a layout shift */
+  top: -20vh;
+  right: -20%;
+  bottom: -20%;
+  left: -20%;
   pointer-events: none;
   will-change: transform;
 }
@@ -277,7 +281,13 @@ a.metaItem:hover {
 }
 
 @media (max-width: 899px) {
-  .hero { align-items: center; min-height: 100svh; }
+  /* Top-aligned: centring moved the whole block when web fonts made the CTAs wrap */
+  .hero { align-items: flex-start; min-height: 100svh; }
   .content { padding: 6rem 1.5rem 5rem; }
   .nameLast { -webkit-text-stroke-width: 1px; }
+}
+
+/* Stack the CTAs on phones: in a row they wrapped only after the web font loaded, shifting the layout */
+@media (max-width: 479px) {
+  .ctas { flex-direction: column; align-items: flex-start; }
 }
