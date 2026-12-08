@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://attehakalahti.fi/sitemap.xml
+Sitemap: https://hakalahti.dev/sitemap.xml

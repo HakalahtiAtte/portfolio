@@ -145,7 +145,7 @@ function LighthouseCard() {
           {/* Live dot + header */}
           <circle cx="20" cy="20" r="3" fill={c.dot}/>
           <text x="30" y="23" fill={c.textScore} fontSize="9" fontFamily="'DM Mono', monospace" letterSpacing="3">LIGHTHOUSE</text>
-          <text x="30" y="35" fill={c.textScore} fontSize="7" fontFamily="'DM Mono', monospace" letterSpacing="1.5">attehakalahti.fi</text>
+          <text x="30" y="35" fill={c.textScore} fontSize="7" fontFamily="'DM Mono', monospace" letterSpacing="1.5">hakalahti.dev</text>
 
           {/* Divider */}
           <line x1="16" y1="44" x2="194" y2="44" stroke={c.divider} strokeWidth="0.5"/>

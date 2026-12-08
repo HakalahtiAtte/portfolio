@@ -1,6 +1,6 @@
-# attehakalahti.fi
+# hakalahti.dev
 
-Personal portfolio site — [attehakalahti.fi](https://attehakalahti.fi)
+Personal portfolio site — [hakalahti.dev](https://hakalahti.dev)
 
 ## Stack
 

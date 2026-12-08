@@ -7,7 +7,7 @@ export const meta = {
   location: 'Oulu, Finland',
   location_fi: 'Oulu, Suomi',
   email: 'atte.hakalahti@gmail.com',
-  domain: 'attehakalahti.fi',
+  domain: 'hakalahti.dev',
   github: 'https://github.com/HakalahtiAtte',
   linkedin: 'https://www.linkedin.com/in/attehakalahti/',
   available: true,
