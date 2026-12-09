@@ -49,6 +49,20 @@
   max-width: 360px;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.actions button { cursor: pointer; }
+
+.copyStatus {
+  min-height: 1.4em;
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+  color: var(--text2);
+}
+
 .linkList {
   display: flex;
   flex-direction: column;

@@ -57,7 +57,12 @@ export default function Nav() {
       menuButtonRef.current?.focus()
     }
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    // The page behind the open menu should not scroll away from where the visitor was
+    document.documentElement.style.overflowY = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.documentElement.style.removeProperty('overflow-y')
+    }
   }, [menuOpen])
 
   useEffect(() => {
@@ -97,6 +102,7 @@ export default function Nav() {
                   <a
                     href={href}
                     className={`${styles.sideLink} ${active === id ? styles.sideLinkActive : ''}`}
+                    aria-current={active === id ? 'true' : undefined}
                   >
                     <span className={styles.sideLinkLine} aria-hidden="true" />
                     {navT[key]}
@@ -184,7 +190,12 @@ export default function Nav() {
           <ul role="list">
             {NAV_HREFS.map(({ key, href }) => (
               <li key={href}>
-                <a href={href} className={styles.drawerLink} onClick={close}>
+                <a
+                  href={href}
+                  className={styles.drawerLink}
+                  onClick={close}
+                  aria-current={active === href.slice(1) ? 'true' : undefined}
+                >
                   {navT[key]}
                 </a>
               </li>

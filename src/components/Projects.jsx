@@ -1,5 +1,5 @@
 import { useReducedMotion } from '../hooks/useReducedMotion'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { meta, projects, ui } from '../data/content'
 import { useLang } from '../context/AppContext'
 import LighthouseBadge from './LighthouseBadge'
@@ -23,6 +23,21 @@ function ProjectCard({ project, index, t, lang }) {
   const reducedMotion = useReducedMotion()
   const cardRef = useRef(null)
   const [expanded, setExpanded] = useState(false)
+  const toggleAnchor = useRef(null)
+
+  // Closing from the bottom button removes everything above it; keep that button where it was on screen
+  const toggle = e => {
+    toggleAnchor.current = { el: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top }
+    setExpanded(v => !v)
+  }
+
+  useLayoutEffect(() => {
+    const anchor = toggleAnchor.current
+    toggleAnchor.current = null
+    if (!anchor) return
+    const moved = anchor.el.getBoundingClientRect().top - anchor.top
+    if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: 'instant' })
+  }, [expanded])
 
   useEffect(() => {
     const el = cardRef.current
@@ -55,7 +70,7 @@ function ProjectCard({ project, index, t, lang }) {
         <button
           type="button"
           className={styles.cardTop}
-          onClick={() => setExpanded(v => !v)}
+          onClick={toggle}
           aria-expanded={expanded}
           aria-label={`${expanded ? t.collapse : t.expand}: ${project.title}`}
         >
@@ -95,7 +110,7 @@ function ProjectCard({ project, index, t, lang }) {
         <div className={styles.cardFooter}>
           <button
             className={styles.expandBtn}
-            onClick={() => setExpanded(v => !v)}
+            onClick={toggle}
             aria-expanded={expanded}
             aria-label={expanded ? t.collapse : t.expand}
           >

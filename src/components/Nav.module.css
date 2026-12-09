@@ -217,15 +217,37 @@
   .topbarLogo { font-size: 0.85rem; }
 }
 
-/* Lang + theme toggles inherit shared styles above */
+/* Lang + theme toggles inherit shared styles above; on phones they get a 44px tap area */
+.topbarRight { gap: 0.5rem; }
+.topbarRight .langToggle,
+.topbarRight .themeToggle {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+.topbarRight .langToggle::after,
+.topbarRight .themeToggle::after {
+  content: '';
+  position: absolute;
+  inset: -5px; /* measured from inside the 1px border: 34 + 10 = 44px */
+}
 
 .burger {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-right: -11px;
   background: none;
   border: none;
-  padding: 4px;
+  padding: 0;
+}
+.burger:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -4px;
 }
 
 .bTop, .bBot,

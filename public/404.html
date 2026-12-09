@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found — Atte Hakalahti</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+    <style>
+      :root { --bg: #0a0a0a; --text: #fbfbfb; --text2: #c5c5c5; --muted: #8c8c8c; }
+      @media (prefers-color-scheme: light) {
+        :root { --bg: #f6f6f5; --text: #0a0a0a; --text2: #3a3a3a; --muted: #6b6b6b; }
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem 1.5rem;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'DM Mono', monospace;
+      }
+      main { max-width: 32rem; }
+      .code { display: block; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; }
+      h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 8vw, 3.5rem); letter-spacing: -0.04em; line-height: 0.95; margin-bottom: 1.2rem; }
+      p { font-size: 0.86rem; line-height: 1.9; color: var(--text2); margin-bottom: 0.4rem; }
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-top: 1.6rem;
+        padding: 0 2rem;
+        background: var(--text);
+        color: var(--bg);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="code">404</span>
+      <h1>Page not found</h1>
+      <p>This address doesn't exist on hakalahti.dev.</p>
+      <p lang="fi">Sivua ei löytynyt.</p>
+      <a href="/">Go to the homepage</a>
+    </main>
+  </body>
+</html>

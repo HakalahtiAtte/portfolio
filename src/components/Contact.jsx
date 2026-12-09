@@ -1,10 +1,31 @@
+import { useEffect, useState } from 'react'
 import { meta, ui } from '../data/content'
 import { useLang } from '../context/AppContext'
 import styles from './Contact.module.css'
 
+const COPY_FEEDBACK_MS = 2500
+
 export default function Contact() {
   const { lang } = useLang()
   const t = ui[lang].contact
+  // 'idle' | 'copied' | 'failed'
+  const [copyState, setCopyState] = useState('idle')
+
+  useEffect(() => {
+    if (copyState === 'idle') return
+    const timer = setTimeout(() => setCopyState('idle'), COPY_FEEDBACK_MS)
+    return () => clearTimeout(timer)
+  }, [copyState])
+
+  // mailto: does nothing for visitors without a mail app, so offer the address itself
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(meta.email)
+      setCopyState('copied')
+    } catch {
+      setCopyState('failed')
+    }
+  }
 
   const links = [
     { label: 'Email',    value: meta.email,                                              href: `mailto:${meta.email}`, desc: t.emailDesc    },
@@ -24,9 +45,17 @@ export default function Contact() {
           </h2>
           <span className={styles.rule} aria-hidden="true" />
           <p className={styles.body}>{t.body}</p>
-          <a href={`mailto:${meta.email}`} className="btn-primary">
-            {t.sendMessage}
-          </a>
+          <div className={styles.actions}>
+            <a href={`mailto:${meta.email}`} className="btn-primary">
+              {t.sendMessage}
+            </a>
+            <button type="button" className="btn-outline" onClick={copyEmail}>
+              {copyState === 'copied' ? t.emailCopied : t.copyEmail}
+            </button>
+          </div>
+          <p className={styles.copyStatus} role="status">
+            {copyState === 'copied' ? t.emailCopied : copyState === 'failed' ? t.copyFailed : ''}
+          </p>
         </div>
 
         <div className={styles.right}>
