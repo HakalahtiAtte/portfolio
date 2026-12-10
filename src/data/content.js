@@ -241,7 +241,7 @@ export const projects = [
     group: 'side',
     type: 'Side Project · React PWA',
     type_fi: 'Sivuprojekti · React PWA',
-    title: 'CalmCash',
+    title: 'Sævi',
     subtitle: 'Budget PWA installable on iPhone — swipe gestures with stale-closure fix, Web Notifications, recurring auto-advance, zero build step',
     subtitle_fi: 'Budjetointi-PWA asennettavaksi iPhonelle — pyyhkäisyeleet vakiotilakorjauksineen, Web-ilmoitukset, toistuva automaattiedistys, ei build-vaiheetta',
     desc: 'Production-deployed personal finance PWA with 7 functional modules (Dashboard, Income, Bills, Goals, Calendar, Forecast, Settings) — React 18 via CDN with Babel Standalone, no build toolchain, no backend. A cache-first Service Worker enables offline operation; the app installs on iPhone as a standalone PWA with OS-level app badge and per-bill push reminders. The swipe-to-action gesture system (reveal Paid / Delete on bill cards) hit a real-device race condition: onTouchEnd read stale offset: 0 from its render-time closure because touchstart and touchend fire synchronously in one JS task before React re-renders — fixed with functional setState. Recurring bills auto-advance their due date on payment so the system is permanently self-maintaining. Full JSON backup/restore with shape validation and zero user data leaving the device.',
