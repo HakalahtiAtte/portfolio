@@ -68,6 +68,7 @@
   flex-direction: column;
   border: 1px solid var(--border);
   overflow: hidden;
+  list-style: none;
 }
 
 .linkRow {
@@ -78,7 +79,7 @@
   border-bottom: 1px solid var(--border);
   transition: background 0.18s;
 }
-.linkRow:last-child { border-bottom: none; }
+.linkItem:last-child .linkRow { border-bottom: none; }
 .linkRow:hover { background: var(--bg2); }
 
 .linkNum {

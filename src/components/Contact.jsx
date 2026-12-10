@@ -59,26 +59,27 @@ export default function Contact() {
         </div>
 
         <div className={styles.right}>
-          <div className={styles.linkList} role="list">
+          {/* role="list" keeps list semantics in Safari, which drops them when list-style is none */}
+          <ul className={styles.linkList} role="list">
             {links.map(({ label, value, href, desc }, i) => (
-              <a
-                key={label}
-                href={href}
-                className={styles.linkRow}
-                target={href.startsWith('mailto') ? undefined : '_blank'}
-                rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-                role="listitem"
-              >
-                <span className={styles.linkNum} aria-hidden="true">0{i + 1}.</span>
-                <span className={styles.linkMid}>
-                  <span className={styles.linkLabel}>{label}</span>
-                  <span className={styles.linkDesc}>{desc}</span>
-                </span>
-                <span className={styles.linkValue}>{value}</span>
-                <span className={styles.linkArrow} aria-hidden="true">↗</span>
-              </a>
+              <li key={label} className={styles.linkItem}>
+                <a
+                  href={href}
+                  className={styles.linkRow}
+                  target={href.startsWith('mailto') ? undefined : '_blank'}
+                  rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+                >
+                  <span className={styles.linkNum} aria-hidden="true">0{i + 1}.</span>
+                  <span className={styles.linkMid}>
+                    <span className={styles.linkLabel}>{label}</span>
+                    <span className={styles.linkDesc}>{desc}</span>
+                  </span>
+                  <span className={styles.linkValue}>{value}</span>
+                  <span className={styles.linkArrow} aria-hidden="true">↗</span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
 
           <div className={styles.avail}>
             <span className={styles.availDot} aria-hidden="true" />

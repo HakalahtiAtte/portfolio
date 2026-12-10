@@ -72,13 +72,14 @@ function ProjectCard({ project, index, t, lang }) {
           className={styles.cardTop}
           onClick={toggle}
           aria-expanded={expanded}
-          aria-label={`${expanded ? t.collapse : t.expand}: ${project.title}`}
         >
           <span className={styles.cardType}>{p(project, 'type', lang)}</span>
           <span className={styles.cardTopRight}>
             <span className={styles.cardIndex}>0{index + 1}</span>
             <Chevron open={expanded} />
           </span>
+          {/* Hidden extra words keep the visible text first in the name, so voice control matches what is on screen */}
+          <span className="visually-hidden">{`${expanded ? t.collapse : t.expand}: ${project.title}`}</span>
         </button>
 
         <h3 id={`proj-${project.id}`} className={styles.cardTitle}>{project.title}</h3>
